@@ -4,19 +4,35 @@ Convert a PowerPoint presentation with embedded videos into a single HTML file. 
 
 ## Usage
 
-Place the PowerPoint file in this folder and run in PowerShell:
+Requirements on all platforms are Python 3 and [FFmpeg](https://ffmpeg.org/) with `libx264` and AAC encoding support. Place the PowerPoint file in the repository folder and run the appropriate command below.
+
+### Windows
+
+Install [uv](https://docs.astral.sh/uv/) and run in PowerShell:
 
 ```powershell
 .\pptx-to-html.cmd --file x.pptx --output x_new.html
 ```
 
-If `--output` is omitted, the output has the same name as the presentation with an `.html` extension. The converter overwrites an existing output file. Quote paths containing spaces.
-
-Requirements are [uv](https://docs.astral.sh/uv/), a locally installed Python, and [FFmpeg](https://ffmpeg.org/) with `libx264` and AAC encoding support. The Windows launcher runs uv in offline mode, so Python must already be available locally. FFmpeg is found on PATH or in an `ffmpeg-static` package under the current user's `dev` directory. Alternatively, specify its path:
+The Windows launcher runs uv in offline mode, so Python must already be available locally. FFmpeg is found on PATH or in an `ffmpeg-static` package under the current user's `dev` directory. Alternatively, specify its path:
 
 ```powershell
 .\pptx-to-html.cmd --file x.pptx --output x_new.html --ffmpeg "C:\path\to\ffmpeg.exe"
 ```
+
+### Linux and macOS
+
+Run the converter directly from a terminal in the repository folder; uv is not required:
+
+```sh
+python3 pptx-video-zu-html/scripts/convert.py --file x.pptx --output x_new.html
+```
+
+Install FFmpeg using your system's package manager and ensure `ffmpeg` is on PATH. If needed, supply its location with `--ffmpeg /path/to/ffmpeg`.
+
+### Options and limitations
+
+If `--output` is omitted, the output has the same name as the presentation with an `.html` extension. The converter overwrites an existing output file. Quote paths containing spaces.
 
 Use `--reference template.html` to take the title from an HTML file when no slide title is recognized. The layout comes from the included template; other design elements in the reference file are not imported.
 
@@ -28,11 +44,20 @@ Serve the HTML file as a webpage and open its URL in Safari. Opening it in Files
 
 ## Codex skill
 
-The skill is in `pptx-video-zu-html`. To install it for your user, run from the repository folder:
+The skill is in `pptx-video-zu-html`. To install it for your user, run from the repository folder. On Windows, use PowerShell:
 
 ```powershell
 Copy-Item -Recurse ".\pptx-video-zu-html" "$env:USERPROFILE\.codex\skills\pptx-video-zu-html"
 ```
+
+On Linux or macOS, use a terminal:
+
+```sh
+mkdir -p "$HOME/.codex/skills"
+cp -R pptx-video-zu-html "$HOME/.codex/skills/"
+```
+
+The Codex skill invokes uv, so install uv to use the skill on any platform.
 
 Restart Codex if needed. Invoke the skill with `$pptx-video-zu-html`. In this project, a natural-language request such as “Convert x.pptx to HTML” also works; project instructions are in [AGENTS.md](AGENTS.md).
 
