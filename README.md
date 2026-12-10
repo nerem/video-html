@@ -22,13 +22,13 @@ The Windows launcher runs uv in offline mode, so Python must already be availabl
 
 ### Linux and macOS
 
-Run the converter directly from a terminal in the repository folder; uv is not required:
+Run the shell launcher from a terminal in the repository folder; uv is not required:
 
 ```sh
-python3 pptx-video-zu-html/scripts/convert.py --file x.pptx --output x_new.html
+sh ./pptx-to-html.sh --file x.pptx --output x_new.html
 ```
 
-Install FFmpeg using your system's package manager and ensure `ffmpeg` is on PATH. If needed, supply its location with `--ffmpeg /path/to/ffmpeg`.
+Install Python 3 and FFmpeg using your system's package manager and ensure `python3` and `ffmpeg` are on PATH. If needed, supply the FFmpeg location with `--ffmpeg /path/to/ffmpeg`. The launcher also works from another directory when called by its path; input and output paths are relative to the current directory.
 
 ### Options and limitations
 
@@ -42,9 +42,13 @@ The converter reports elements it could not include. If a video is linked or mis
 
 Serve the HTML file as a webpage and open its URL in Safari. Opening it in Files or ChatGPT may show a preview that blocks the video controls. Separate video hosting is not required by the converter.
 
-## Codex skill
+## Agent skill
 
-The skill is in `pptx-video-zu-html`. To install it for your user, run from the repository folder. On Windows, use PowerShell:
+The skill is in `pptx-video-zu-html` and requires uv, Python, and FFmpeg. Install it for your preferred agent as described below, running the commands from the repository folder.
+
+### Codex
+
+On Windows, use PowerShell:
 
 ```powershell
 Copy-Item -Recurse ".\pptx-video-zu-html" "$env:USERPROFILE\.codex\skills\pptx-video-zu-html"
@@ -57,9 +61,25 @@ mkdir -p "$HOME/.codex/skills"
 cp -R pptx-video-zu-html "$HOME/.codex/skills/"
 ```
 
-The Codex skill invokes uv, so install uv to use the skill on any platform.
-
 Restart Codex if needed. Invoke the skill with `$pptx-video-zu-html`. In this project, a natural-language request such as “Convert x.pptx to HTML” also works; project instructions are in [AGENTS.md](AGENTS.md).
+
+### Claude Code
+
+To install the skill for your user on Windows, run in PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse ".\pptx-video-zu-html" "$env:USERPROFILE\.claude\skills\pptx-video-zu-html"
+```
+
+On Linux or macOS, use a terminal:
+
+```sh
+mkdir -p "$HOME/.claude/skills"
+cp -R pptx-video-zu-html "$HOME/.claude/skills/"
+```
+
+In Claude Code, invoke `/pptx-video-zu-html` or ask to convert a presentation. See the [Claude Code skills documentation](https://code.claude.com/docs/en/skills) for other installation locations.
 
 ## License and credits
 
