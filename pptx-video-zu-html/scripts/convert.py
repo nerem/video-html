@@ -116,8 +116,9 @@ def main():
             if match: reference_title=html.unescape(re.sub('<[^>]+>','',match.group(1))).strip()
     shared=None
     if len(slides)>1 and slides[0][0] and not slides[0][1] and not slides[0][2]: shared=slides.pop(0)[0]
-    page_title=shared or (slides[0][0] if slides else None) or H(reference_title or Path(args.input).stem)
-    content=['<h1>'+page_title+'</h1>']
+    page_title=shared or (slides[0][0] if slides else None) or (H(reference_title) if reference_title else None)
+    document_title=page_title or H(Path(args.input).stem)
+    content=['<h1>'+page_title+'</h1>'] if page_title else []
     for index,(title,shapes,videos) in enumerate(slides):
         if title and title!=page_title: content.append('<h2>'+title+'</h2>')
         elif len(slides)>1 and not title: content.append(f'<h2>Folie {index+1}</h2>')
@@ -128,7 +129,7 @@ def main():
             content.append('<section class="player" aria-label="Video"><div class="frame"><video playsinline preload="metadata"'+poster_attr+'></video><button type="button" class="video-tap" aria-label="Video abspielen"><span aria-hidden="true">▶</span></button></div><div class="bar"><button class="toggle" type="button">Abspielen</button><input class="timeline" type="range" min="0" max="0" value="0" step="0.01" disabled aria-label="Videoposition"><span class="time">0:00 / 0:00</span></div><p class="error" hidden>Das Video konnte nicht abgespielt werden. Öffne die Seite in Safari und lade sie erneut.</p><script type="application/octet-stream">'+encoded+'</script></section>')
         content.append('</div></div>')
     if not any(s[2] for s in slides): warnings.append('Kein eingebettetes Video gefunden.')
-    output=template.replace('@@TITLE@@',re.sub('<[^>]+>','',page_title)).replace('@@CONTENT@@',''.join(content))
+    output=template.replace('@@TITLE@@',re.sub('<[^>]+>','',document_title)).replace('@@CONTENT@@',''.join(content))
     Path(args.output).write_text(output,encoding='utf-8')
     print(f'Erstellt: {args.output}; Folien: {len(slides)}; Videos: {sum(len(s[2]) for s in slides)}')
     for warning in warnings: print('WARNUNG: '+warning)

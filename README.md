@@ -36,6 +36,8 @@ If `--output` is omitted, the output has the same name as the presentation with 
 
 Use `--reference template.html` to take the title from an HTML file when no slide title is recognized. The layout comes from the included template; other design elements in the reference file are not imported.
 
+If no slide or reference title is available, no page heading is added. The filename is used only as the browser tab title.
+
 The converter reports elements it could not include. If a video is linked or missing, provide the original video file or a PowerPoint with the video embedded. Check the result for completeness and playback, especially with complex presentations. Converter messages and generated video controls are currently in German.
 
 ## iPhone and iPad
