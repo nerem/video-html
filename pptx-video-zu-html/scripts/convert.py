@@ -32,6 +32,9 @@ def inline(p):
             if props.get('u') not in (None,'none'): text='<u>'+text+'</u>'
             if props.get('i') == '1': text='<em>'+text+'</em>'
             if props.get('b') == '1': text='<strong>'+text+'</strong>'
+            color=props.find('./a:solidFill/a:srgbClr',NS)
+            if color is not None and re.fullmatch(r'[0-9a-fA-F]{6}',color.get('val','')):
+                text='<span style="color:#'+color.get('val')+'">'+text+'</span>'
         parts.append(text)
     return ''.join(parts)
 
